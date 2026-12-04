@@ -57,7 +57,7 @@ const opts = {
   site: has("--site"), // internal: builds the hosted page (demo by default, reads share links)
 };
 // the hosted page that share links open
-const SITE_URL = process.env.WRAP_SITE || "";
+const SITE_URL = process.env.WRAP_SITE || "https://claude-wrap.vercel.app";
 const sinceMs = opts.since ? Date.parse(opts.since + "T00:00:00") : 0;
 if (opts.since && Number.isNaN(sinceMs)) { console.error(`--since needs a date like 2026-01-01 (got "${opts.since}")`); process.exit(1); }
 

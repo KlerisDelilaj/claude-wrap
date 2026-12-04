@@ -6,6 +6,8 @@ You've been yelling "fix it" at Claude for months. It did everything you asked, 
 
 Claude Wrap reads your local Claude Code logs and turns all of it into a tap-through story. Every prompt, every token, every time you cut it off mid-sentence. It's all in there, and now you get to look at it.
 
+**[See a demo Wrap live → claude-wrap.vercel.app](https://claude-wrap.vercel.app)**
+
 ![Claude Wrap preview, made from demo data](preview.png)
 
 <sub>Preview made with `--demo`. Nobody's real data was harmed.</sub>
@@ -64,6 +66,7 @@ The flags are where it gets worse.
 | `--apology` | Adds the apology letter you owe Claude, written for you from your own stats, because you were never going to write it yourself |
 | `--touch-grass` | Adds your hours spent with Claude, converted into football matches, nights of sleep and Lord of the Rings marathons you could have had instead |
 | `--no-mercy` | Feral roast plus every extra slide. Good luck |
+| `--share` | Also prints a link anyone can open to watch your Wrap, animations and all. Send it to the group chat. Regret it |
 | `--name "@you"` | Puts your name on the share card, so everyone knows exactly who did this |
 | `--anon` | Leaves your project names out of the output completely. For when your repo names are a crime scene |
 | `--since 2026-01-01` | Only counts from this date. Pretend last year didn't happen |
@@ -80,8 +83,13 @@ node wrap.js --no-mercy --name "@yourhandle"
 
 ## Sharing your shame
 
-Hit **Share** on any slide:
+The fastest way: **a link**. Run `node wrap.js --share`, or hit **Share → Copy share link** inside your Wrap, and you get a link to [claude-wrap.vercel.app](https://claude-wrap.vercel.app) that plays your whole Wrap for whoever opens it. Every animation, every roast, on any phone.
 
+How it works, because it's actually kind of neat: your stats get compressed into the part of the link after the `#`. Browsers never send that part to any server. So the site has no database and no accounts, it never sees or stores your numbers, and it has nothing to leak. The link *is* the data. Project names are always stripped from links, so your client list stays off the group chat.
+
+Hit **Share** on any slide for the rest:
+
+- **Copy share link**: the link above
 - **Share this card**: one 1080×1920 story image with your personality and top stats
 - **Share all slides**: every slide as a story image, straight to the share sheet (Instagram, WhatsApp, wherever your friends hide)
 - **Download**: the same images as PNGs, if your browser won't share
@@ -92,6 +100,7 @@ The generated `wrap.html` is a single file with the fonts built in. It works off
 ## Privacy, because you're about to ask
 
 - Runs 100% on your machine. No server, no API calls, no analytics, no uploads. Nothing phones home.
+- Share links don't upload anything either. The stats live inside the link itself (after the `#`, which never reaches the server). Whoever has the link can see the numbers, so only send it to people you're happy to be roasted in front of.
 - It only reads the logs Claude Code already keeps in `~/.claude/projects`.
 - Your full prompts never end up in the page. Only counts, word tallies, and your shortest one-liners ("go", "again"). Anything that looks like a number, path, link or email is skipped.
 - Project names come from your folder names, so they **do** go into `wrap.html`. Tap **Hide project names** before screenshotting, or use `--anon` to keep them out entirely.

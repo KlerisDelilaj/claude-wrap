@@ -1,0 +1,252 @@
+{
+ "meta": {
+  "from": "2026-01-08",
+  "to": "2026-12-04",
+  "name": "",
+  "demo": true
+ },
+ "days": 331,
+ "active": 241,
+ "sessions": 512,
+ "prompts": 3211,
+ "avgPrompt": 640,
+ "longest": 18420,
+ "interrupts": 210,
+ "questions": 900,
+ "oneWord": 600,
+ "late": 702,
+ "months": [
+  [
+   "Jan",
+   96
+  ],
+  [
+   "Feb",
+   128
+  ],
+  [
+   "Mar",
+   161
+  ],
+  [
+   "Apr",
+   193
+  ],
+  [
+   "May",
+   225
+  ],
+  [
+   "Jun",
+   257
+  ],
+  [
+   "Jul",
+   289
+  ],
+  [
+   "Aug",
+   289
+  ],
+  [
+   "Sep",
+   321
+  ],
+  [
+   "Oct",
+   385
+  ],
+  [
+   "Nov",
+   546
+  ],
+  [
+   "Dec",
+   321
+  ]
+ ],
+ "tok": {
+  "in": 210000,
+  "out": 19000000,
+  "cacheR": 4200000000,
+  "cacheW": 130000000,
+  "think": 6000000
+ },
+ "words": [
+  [
+   "fix",
+   640
+  ],
+  [
+   "why",
+   410
+  ],
+  [
+   "again",
+   388
+  ],
+  [
+   "now",
+   260
+  ],
+  [
+   "u",
+   240
+  ],
+  [
+   "still",
+   233
+  ],
+  [
+   "broken",
+   190
+  ]
+ ],
+ "please": 95,
+ "thanks": 40,
+ "urgent": 900,
+ "short": [
+  [
+   "again",
+   61
+  ],
+  [
+   "no",
+   44
+  ],
+  [
+   "still broken",
+   29
+  ],
+  [
+   "make it pop",
+   17
+  ],
+  [
+   "ship it",
+   12
+  ],
+  [
+   "pls",
+   9
+  ]
+ ],
+ "projects": [
+  [
+   "definitely-not-a-startup",
+   1204
+  ],
+  [
+   "todo-app-v14",
+   802
+  ],
+  [
+   "portfolio-final-FINAL",
+   611
+  ],
+  [
+   "side-project-graveyard",
+   388
+  ],
+  [
+   "crypto-thing-dont-ask",
+   240
+  ],
+  [
+   "dotfiles",
+   151
+  ]
+ ],
+ "projectCount": 23,
+ "hours": [
+  210,
+  180,
+  140,
+  102,
+  70,
+  20,
+  5,
+  3,
+  4,
+  10,
+  40,
+  80,
+  95,
+  110,
+  120,
+  130,
+  140,
+  150,
+  170,
+  210,
+  260,
+  320,
+  380,
+  262
+ ],
+ "weekdays": [
+  450,
+  417,
+  450,
+  482,
+  450,
+  450,
+  512
+ ],
+ "tools": [
+  [
+   "Terminal commands",
+   9800
+  ],
+  [
+   "Files read",
+   7400
+  ],
+  [
+   "Edits made",
+   6100
+  ],
+  [
+   "Browser clicks & reads",
+   3100
+  ],
+  [
+   "Web pages fetched",
+   900
+  ],
+  [
+   "Web searches",
+   640
+  ]
+ ],
+ "toolCalls": 29500,
+ "cdCount": 4210,
+ "files": 1840,
+ "topExt": ".tsx",
+ "models": [
+  [
+   "claude-sonnet-5-5",
+   17400
+  ],
+  [
+   "claude-opus-5-5",
+   6900
+  ],
+  [
+   "claude-haiku-5-5",
+   1200
+  ]
+ ],
+ "subagent": 8400,
+ "longSession": {
+  "p": "definitely-not-a-startup",
+  "n": 288,
+  "days": 97
+ },
+ "streak": 34,
+ "topDay": [
+  "2026-10-31",
+  212
+ ],
+ "hoursSpent": 612
+}

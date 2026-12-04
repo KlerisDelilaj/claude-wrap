@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Wrap</title>
+<style id="fontcss">
+/*__FONTS__*/
+</style>
+<style>
+/* VOICE occasion: a loud roast built to be screenshotted and posted
+   IDEA an end-of-year story reel you tap through like phone stories
+   PICTURE every slide is one giant figure plus one graphic made from the reader's own logs
+   COLOUR flat full-bleed fields: tomato, acid lime, electric blue, hot pink, sun yellow, black
+   TYPE Archivo Black display + Archivo text
+   LAYOUT 9:16 card centred on desktop, full screen on phones, horizontal snap reel */
+html,body{height:100%;margin:0}
+*{box-sizing:border-box;min-width:0}
+body{background:#141414;color:#fff;font:500 16px/1.4 Archivo,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;color-scheme:dark}
+.stage{position:relative;height:min(calc(100dvh - 32px),900px);aspect-ratio:9/16;max-width:calc(100vw - 32px);border-radius:22px;overflow:hidden;container-type:size;background:#000}
+@media(max-width:600px){body{display:block}.stage{height:100%;width:100%;max-width:none;aspect-ratio:auto;border-radius:0}}
+.reel{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.reel::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:9cqh 7cqw 11cqh;display:flex;flex-direction:column;gap:2cqh;background:var(--c);color:var(--k);cursor:pointer}
+.kick{font:800 max(13px,4cqw)/1.1 Archivo,sans-serif;margin:0}
+.big{font:400 min(24cqw,13cqh)/.9 "Archivo Black",Impact,sans-serif;letter-spacing:-.03em;margin:0;white-space:nowrap}
+.mid{font:400 min(11cqw,6.4cqh)/.95 "Archivo Black",Impact,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;font-size:max(14px,4.1cqw);line-height:1.3;text-wrap:pretty}
+.sm{font-size:max(13px,3.4cqw);opacity:.85}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.pop{transition:transform .55s cubic-bezier(.2,.9,.3,1.3),opacity .4s}
+.js .s:not(.on) .pop{opacity:0;transform:translateY(5cqh) scale(.96)}
+.cap .s .pop{opacity:1!important;transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.pop{transition:none}.js .s:not(.on) .pop{opacity:1;transform:none}}
+.bars{position:absolute;top:2.4cqh;left:4cqw;right:4cqw;display:flex;gap:4px;z-index:5;pointer-events:none}
+.bars i{flex:1;height:4px;border-radius:2px;background:#ffffff55;overflow:hidden;mix-blend-mode:difference}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}
+.nav{position:absolute;bottom:2.4cqh;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:#0009;color:#fff;font:800 20px/1 Archivo,sans-serif;cursor:pointer}
+.nav:focus-visible,.btn:focus-visible,.pill:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#prev{left:4cqw}#next{right:4cqw}
+.pill{position:absolute;top:4.6cqh;right:4cqw;z-index:6;min-height:40px;padding:0 18px;border-radius:99px;border:0;background:#000b;color:#fff;font:800 15px/1 Archivo,sans-serif;cursor:pointer}
+.cols{display:flex;align-items:flex-end;gap:1.6cqw;height:100%}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.6cqh;height:100%}
+.col u{text-decoration:none;font:800 max(13px,3cqw)/1 Archivo,sans-serif;white-space:nowrap}
+.col i{display:block;width:100%;border-radius:4px 4px 0 0;background:currentColor;opacity:.35}
+.col.hot i{opacity:1}
+.col em{font:700 max(13px,3cqw)/1 Archivo,sans-serif;font-style:normal;white-space:nowrap}
+.rows{display:flex;flex-direction:column;gap:1.3cqh}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2cqw;align-items:center}
+.row .t{font:800 max(13px,3.8cqw)/1.1 Archivo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .v{font:800 max(13px,3.8cqw)/1 Archivo,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .bar{grid-column:1/-1;height:1.6cqh;min-height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 18%,transparent)}
+.row .bar b{display:block;height:100%;border-radius:99px;background:currentColor}
+.ladder{display:flex;flex-direction:column}
+.lw{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;border-bottom:2px solid currentColor;padding-block:.4cqh}
+.lw b{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.95;letter-spacing:-.03em}
+.lw span{font:800 max(13px,3.6cqw)/1 Archivo,sans-serif;white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:.9cqh}
+.bub{align-self:flex-end;max-width:85%;background:#111;color:#ffd23f;border-radius:20px 20px 4px 20px;padding:1cqh 4cqw;font:800 max(14px,min(4.2cqw,2.3cqh))/1.1 Archivo,sans-serif;display:flex;gap:3cqw;align-items:center}
+.bub small{font-size:max(13px,3.2cqw);color:#fff;opacity:.7;white-space:nowrap}
+.bub.ai{align-self:flex-start;background:#fff;color:#111;border-radius:20px 20px 20px 4px}
+.books{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;height:100%;justify-content:flex-start}
+.bk{height:min(2.6cqh,14px);flex:none;border-radius:3px;box-shadow:inset 0 -3px 0 #0003,inset 6px 0 0 #fff3}
+.cal{display:grid;gap:3px}
+.cal i{aspect-ratio:1;border-radius:3px;background:currentColor}
+.chips{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;align-content:safe center;gap:1.4cqh 3cqw;padding:2cqh 2cqw}
+.chips span{font:400 var(--cf,max(14px,min(5cqw,2.8cqh)))/1 "Archivo Black",sans-serif;padding:1.2cqh 4cqw;border-radius:99px;white-space:nowrap;box-shadow:0 .6cqh 0 #14060055}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqh 4cqw}
+.grid2 div{border-top:2px solid #ff4a1c;padding-top:.8cqh}
+.grid2 b{display:block;font:400 max(16px,6.4cqw)/1 "Archivo Black",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid2 span{font-size:max(13px,3.2cqw);opacity:.8}
+.paper{background:#fffdf5;color:#1a1a1a;border-radius:6px;padding:3cqh 6cqw;transform:rotate(-1.5deg);box-shadow:0 1cqh 0 #0003;background-image:repeating-linear-gradient(#fffdf5 0 3.6cqh,#d8e4ff 3.6cqh calc(3.6cqh + 1px))}
+.paper p{font-size:max(14px,3.9cqw);line-height:3.6cqh;margin-bottom:0}
+.inv{width:100%;border-collapse:collapse;font-size:max(13px,3.5cqw)}
+.inv td{padding:.9cqh 0;border-bottom:1px solid #0b0b1033;vertical-align:top}
+.inv td:last-child{text-align:right;white-space:nowrap;font-weight:800;padding-left:3cqw}
+.inv tr.tot td{border-bottom:0;border-top:3px solid #0b0b10;font:400 max(16px,6cqw)/1.1 "Archivo Black",sans-serif;padding-top:1.4cqh}
+.btns{display:flex;gap:3cqw;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 5cqw;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;font:800 max(14px,3.8cqw)/1 Archivo,sans-serif;cursor:pointer}
+.btn.solid{background:#ff4a1c;border-color:#ff4a1c;color:#140600}
+.ov{position:absolute;inset:0;z-index:10;background:#0d0d0d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqh;padding:6cqh 6cqw}
+.ov[hidden]{display:none}
+.ov img{max-height:52%;max-width:100%;border-radius:14px;box-shadow:0 0 0 1px #fff3}
+.ov .btns{justify-content:center}
+.ov .btn{padding:0 4cqw;font-size:max(13px,3.3cqw)}
+.ov p{text-align:center}
+code{font-family:"Archivo Black",sans-serif;font-weight:400}
+.ln{display:block;width:max-content}
+.chips span{transform:rotate(var(--rot,0deg))}
+.bk{transform:translateX(var(--tx,0)) rotate(var(--rot,0deg))}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.confetti i{position:absolute;top:0;left:var(--x);width:1.6cqw;height:2.6cqw;background:var(--c);opacity:0;border-radius:1px}
+.stampx{align-self:flex-end;border:4px solid #d1001f;color:#d1001f;font:400 max(18px,7cqw)/1 "Archivo Black",sans-serif;padding:1cqh 4cqw;border-radius:8px;transform:rotate(-12deg);margin-bottom:2cqh}
+
+/* Slide animations. Each one plays when its slide comes on screen.
+   Keyframes only describe the starting point, so the resting state is always the finished slide
+   (that is also what the share images capture). */
+@keyframes bigIn{from{transform:scale(.55) translateY(3cqh)}}
+@keyframes lineIn{from{opacity:0;transform:translateX(-30cqw) skewX(-12deg)}}
+@keyframes chipIn{0%{opacity:0;transform:translateY(-60cqh) rotate(calc(var(--rot,0deg) * -6))}70%{opacity:1;transform:translateY(2cqh) rotate(var(--rot,0deg))}}
+@keyframes riseY{from{transform:scaleY(0)}}
+@keyframes riseHot{0%{transform:scaleY(0)}70%{transform:scaleY(1.12)}85%{transform:scaleY(.96)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes bookDrop{0%{opacity:0;transform:translateY(-90cqh) translateX(var(--tx,0)) rotate(calc(var(--rot,0deg) + 25deg))}70%{opacity:1;transform:translateY(1.5cqh) translateX(var(--tx,0)) rotate(var(--rot,0deg))}85%{transform:translateY(-.6cqh) translateX(var(--tx,0)) rotate(var(--rot,0deg))}}
+@keyframes popWord{0%{opacity:0;transform:scale(.2) rotate(-8deg)}70%{opacity:1;transform:scale(1.12) rotate(2deg)}}
+@keyframes fadeL{from{opacity:0;transform:translateX(8cqw)}}
+@keyframes msgIn{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.06)}}
+@keyframes sqIn{from{opacity:0;transform:scale(0)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(-1.5cqh)}}
+@keyframes slamIn{from{opacity:0;transform:scale(1.9)}}
+@keyframes letterIn{from{opacity:0;transform:translateY(70cqh) rotate(12deg)}}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-12deg) scale(3)}60%{opacity:1;transform:rotate(-12deg) scale(.92)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-2cqw) rotate(-1deg)}40%{transform:translateX(2cqw) rotate(1deg)}60%{transform:translateX(-1.2cqw)}80%{transform:translateX(1cqw)}}
+@keyframes flipUp{from{opacity:0;transform:perspective(600px) rotateX(-90deg)}}
+@keyframes fall{0%{opacity:1;transform:translateY(-5cqh) rotate(0)}100%{opacity:1;transform:translateY(105cqh) rotate(720deg)}}
+.s.on .big:not(.ttl){animation:bigIn .7s cubic-bezier(.2,1.5,.35,1) backwards}
+.s.on .ln{animation:lineIn .6s cubic-bezier(.2,1.3,.3,1) backwards;animation-delay:calc(var(--i) * 140ms + 100ms)}
+.s.on .chips span{animation:chipIn .8s cubic-bezier(.3,1.2,.4,1) backwards;animation-delay:calc(var(--i) * 150ms + 550ms)}
+.s.on .col i{transform-origin:bottom;animation:riseY .7s cubic-bezier(.2,1,.3,1) backwards;animation-delay:calc(var(--i) * 45ms + 250ms)}
+.s.on .col.hot i{animation-name:riseHot;animation-duration:1s}
+.s.on .col em{animation:popWord .5s backwards;animation-delay:calc(var(--i) * 45ms + 900ms)}
+.s.on .bk{animation:bookDrop .75s cubic-bezier(.3,.9,.4,1) backwards;animation-delay:calc(var(--i) * 70ms + 300ms)}
+.s.on .lw b{animation:popWord .55s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i) * 180ms + 200ms)}
+.s.on .lw span{animation:fadeL .5s backwards;animation-delay:calc(var(--i) * 180ms + 400ms)}
+.s.on .shame{animation:popWord .5s backwards 1.4s,shake .6s 2s}
+.s.on .bub{transform-origin:100% 100%;animation:msgIn .45s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i) * 320ms + 400ms)}
+.s.on .bub.ai{transform-origin:0 100%}
+.s.on .row{animation:rowIn .4s backwards;animation-delay:calc(var(--i) * 110ms + 200ms)}
+.s.on .row .bar b{transform-origin:left;animation:growX .8s cubic-bezier(.2,1,.3,1) backwards;animation-delay:calc(var(--i) * 110ms + 300ms)}
+.s.on .cal i{animation:sqIn .3s backwards;animation-delay:calc(var(--i) * var(--d) + 300ms)}
+.s.on .inv tr{animation:rowIn .35s backwards;animation-delay:calc(var(--i) * 160ms + 300ms)}
+.s.on .inv tr.tot{animation:slamIn .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i) * 160ms + 500ms)}
+.s.on .stampx{animation:stampIn .5s backwards 1.6s}
+.s.on .paper{animation:letterIn .9s cubic-bezier(.2,1,.3,1) backwards .2s}
+.s.on .slam{animation:slamIn .6s cubic-bezier(.3,1.4,.5,1) backwards .15s}
+.s.on .grid2 div{animation:flipUp .5s backwards;animation-delay:calc(var(--i) * 120ms + 700ms)}
+.s.on .confetti i{animation:fall var(--du) linear var(--dl)}
+@media(prefers-reduced-motion:reduce){.s.on,.s.on *{animation:none!important}}
+.cap .s,.cap .s *{animation:none!important}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bars" id="bars"></div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Claude Wrap story, use the arrow keys"></div>
+  <button class="pill" id="share">Share</button>
+  <div class="ov" id="ov" role="dialog" aria-label="Share your Wrap" hidden>
+    <img id="shot" alt="Your Claude Wrap share card">
+    <div class="btns">
+      <button class="btn solid" id="doLink" style="background:#2f4bff;border-color:#2f4bff;color:#fff">Copy share link</button>
+      <button class="btn solid" id="doShare">Share this card</button>
+      <button class="btn solid" id="doAll" style="background:#c6f432;border-color:#c6f432;color:#0d1200">Share all slides</button>
+      <button class="btn" id="doSave">Download card</button>
+      <button class="btn" id="doSaveAll">Download all slides</button>
+      <button class="btn" id="doCap">Copy caption</button>
+      <button class="btn" id="doClose">Close</button>
+    </div>
+    <p class="sm" id="shareMsg">1080 x 1920, sized for Instagram and WhatsApp stories.</p>
+  </div>
+  <button class="nav" id="prev" aria-label="Previous">&#8249;</button>
+  <button class="nav" id="next" aria-label="Next">&#8250;</button>
+</div>
+<script>/*__H2I__*/</script>
+<script>
+(async()=>{
+document.documentElement.classList.add('js');
+const REPO='github.com/KlerisDelilaj/claude-wrap';
+const SITE='/*__SITE__*/';
+
+// ---------- where the data comes from ----------
+// 1. built locally by wrap.js: embedded below
+// 2. a share link: compressed into the #w= part of the URL, which browsers never send to the server
+// 3. the hosted site with no link: the demo data
+async function fromHash(){
+  const m=/^#w=([A-Za-z0-9_-]+)$/.exec(location.hash);
+  if(!m)return null;
+  try{
+    const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));
+    const ds=new Blob([Uint8Array.from(b,c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return JSON.parse(await new Response(ds).text());
+  }catch(e){return 'bad';}
+}
+// a share link can be edited by anyone, so rebuild the data with the expected types and lengths only
+function clean(r){
+  if(!r||typeof r!=='object')return null;
+  const num=x=>{x=+x;return Number.isFinite(x)&&x>=0?Math.min(x,1e15):0;};
+  const str=(x,l)=>String(x==null?'':x).slice(0,l);
+  const pairs=(a,l,sl)=>Array.isArray(a)?a.slice(0,l).map(p=>[str(p&&p[0],sl),num(p&&p[1])]):[];
+  const list=(a,len)=>Array.from({length:len},(_,i)=>num(Array.isArray(a)?a[i]:0));
+  const day=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)?x:'2026-01-01';
+  const m=r.meta||{},ex=m.extras||{},t=r.tok||{},ls=r.longSession||{},td=r.topDay||[];
+  return{
+    meta:{from:day(m.from),to:day(m.to),name:str(m.name,40),anon:!!m.anon,tone:['mild','unhinged','feral'].includes(m.tone)?m.tone:'unhinged',
+      extras:{apology:!!ex.apology,hr:!!ex.hr,invoice:!!ex.invoice,grass:!!ex.grass},demo:!!m.demo,shared:!!m.shared},
+    days:Math.max(1,num(r.days)),active:Math.max(1,num(r.active)),sessions:num(r.sessions),prompts:num(r.prompts),avgPrompt:num(r.avgPrompt),
+    longest:num(r.longest),interrupts:num(r.interrupts),questions:num(r.questions),oneWord:num(r.oneWord),late:num(r.late),
+    months:pairs(r.months,12,8),tok:{in:num(t.in),out:num(t.out),cacheR:num(t.cacheR),cacheW:num(t.cacheW),think:num(t.think)},
+    words:pairs(r.words,7,24),please:num(r.please),thanks:num(r.thanks),urgent:num(r.urgent),short:pairs(r.short,6,20),
+    projects:pairs(r.projects,6,48),projectCount:num(r.projectCount),hours:list(r.hours,24),weekdays:list(r.weekdays,7),
+    tools:pairs(r.tools,6,40),toolCalls:num(r.toolCalls),cdCount:num(r.cdCount),files:num(r.files),topExt:str(r.topExt,12),
+    models:pairs(r.models,5,48),subagent:num(r.subagent),
+    longSession:{p:str(ls.p,48),n:num(ls.n),days:Math.max(1,Math.round(num(ls.days)))},streak:num(r.streak),
+    topDay:[day(td[0]),num(td[1])],hoursSpent:num(r.hoursSpent)};
+}
+const raw=/*__DATA__*/null||await fromHash()||/*__DEMO__*/null;
+const D=raw==='bad'?null:clean(raw);
+if(!D){document.getElementById('stage').innerHTML='<div style="padding:12cqh 8cqw;font:800 20px/1.4 Archivo,sans-serif">This Wrap link is broken or got cut off. Ask for the full link again.</div>';return;}
+// links always hide project names
+async function shareLink(){
+  const x=JSON.parse(JSON.stringify(D));
+  x.projects=x.projects.map((p,i)=>['Project '+'ABCDEF'[i],p[1]]);x.longSession.p='';
+  x.meta.anon=true;x.meta.demo=false;x.meta.shared=true;
+  const cs=new Blob([new TextEncoder().encode(JSON.stringify(x))]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  const u=new Uint8Array(await new Response(cs).arrayBuffer());
+  let s='';for(const b of u)s+=String.fromCharCode(b);
+  return SITE.replace(/\/$/,'')+'/#w='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+// ---------- helpers ----------
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=x=>Math.round(x).toLocaleString('en-US');
+const tokF=x=>x>=1e9?(x/1e9).toFixed(2)+'B':x>=1e6?(x/1e6).toFixed(1)+'M':x>=1e3?Math.round(x/1e3)+'K':String(Math.round(x));
+const pct=x=>Math.round(x*100)+'%';
+const plural=(k,one,many)=>`${n(k)} ${k===1?one:(many||one+'s')}`;
+const T={mild:0,unhinged:1,feral:2}[D.meta.tone]??1;
+const pk=(...a)=>a[Math.min(T,a.length-1)];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmtDay=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const hLabel=h=>(h%12||12)+(h<12?' AM':' PM');
+const model=id=>{const p=id.replace(/^claude-/,'').replace(/-\d{8}$/,'').split('-');const w=p.filter(x=>isNaN(x)).map(x=>x[0].toUpperCase()+x.slice(1));const v=p.filter(x=>!isNaN(x));return (w.join(' ')+' '+v.join('.')).trim();};
+let anon=!!D.meta.anon;
+const pname=(p,i)=>anon?'Project '+'ABCDEF'[i]:p;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+// ---------- derived numbers ----------
+const P=Math.max(1,D.prompts);
+const year=D.meta.to.slice(0,4);
+const peakH=D.hours.indexOf(Math.max(...D.hours));
+const topWd=D.weekdays.indexOf(Math.max(...D.weekdays));
+const perDay=Math.round(D.prompts/Math.max(1,D.active));
+const maxM=D.months.reduce((a,b)=>b[1]>a[1]?b:a,D.months[0]||['',0]);
+const tokRead=D.tok.cacheR+D.tok.in+D.tok.cacheW;
+const wikis=tokRead/6e9;
+const readCmp=wikis>=.5?`about <b>${wikis.toFixed(1)} English Wikipedias</b>`:`about <b>${n(Math.max(1,tokRead/1e6))} copies of the Bible</b>`;
+const hpSeries=D.tok.out/1.45e6,hpBooks=D.tok.out/2.07e5;
+const writeCmp=hpSeries>=1?`roughly <b>${plural(Math.round(hpSeries),'full Harry Potter series','full Harry Potter series')}</b>`:hpBooks>=1?`roughly <b>${plural(Math.round(hpBooks),'Harry Potter book')}</b>`:`about <b>${pct(hpBooks)} of one Harry Potter book</b>`;
+const stack=Math.max(1,Math.min(36,Math.round(hpSeries>=1?hpSeries:Math.max(1,hpBooks))));
+const stackLbl=hpSeries>=1?`${plural(Math.round(hpSeries),'Harry Potter series','Harry Potter series')}. Stacked. That's what Claude wrote for you.`:`${plural(Math.max(1,Math.round(hpBooks)),'Harry Potter book')}. Stacked. All written for you.`;
+const mTot=D.models.reduce((a,m)=>a+m[1],0)||1;
+const topWord=D.words[0]||['please',D.please];
+const asapN=(D.words.find(w=>w[0]==='asap')||[0,0])[1];
+
+// ---------- the personalities: highest score wins, no appeals ----------
+const PERSONAS=[
+ {name:'THE ASAP TYRANT',score:D.urgent/P/.35,tag:'Everything is urgent. Nothing is thanked.',
+  bio:()=>`Words like "asap", "now" and "fix" showed up ${plural(D.urgent,'time')}. Claude has never once been fast enough for you.`},
+ {name:'THE NIGHT GOBLIN',score:D.late/P/.12,tag:'Sleep is a suggestion.',
+  bio:()=>`${plural(D.late,'prompt')} between midnight and 5 AM. You don't have a sleep schedule, you have a deploy schedule.`},
+ {name:'THE NOVELIST',score:D.avgPrompt/1200,tag:'Every prompt is a chapter.',
+  bio:()=>`Your average prompt is ${n(D.avgPrompt)} characters. Your longest was ${n(D.longest)}. Claude read every word. Claude had no choice.`},
+ {name:'THE ONE-WORD MANAGER',score:D.oneWord/P/.25,tag:'"go." Visionary leadership.',
+  bio:()=>`${pct(D.oneWord/P)} of your prompts were two words or less. "go". "again". "push". Truly inspiring leadership.`},
+ {name:'THE SERIAL INTERRUPTER',score:D.interrupts/P/.07,tag:'It was about to say something good.',
+  bio:()=>`You cut Claude off ${plural(D.interrupts,'time')}. It was about to say something good. You'll never know.`},
+ {name:'THE POLITE ONE',score:(D.thanks+D.please*.3)/P/.08,tag:'Spared first when the machines rise.',
+  bio:()=>`You said thanks ${plural(D.thanks,'time')} and please ${plural(D.please,'time')}. When the machines rise, you're getting the nice cell.`},
+];
+const ME=PERSONAS.reduce((a,b)=>b.score>a.score?b:a);
+const meLines=(()=>{const w=ME.name.split(' ');return w.length>1?[w.slice(0,-1).join(' '),w[w.length-1]]:[ME.name,''];})();
+
+// ---------- slides ----------
+const S=[];
+S.push({c:'#ff4a1c',k:'#140600',h:()=>`
+  <p class="kick pop">${D.meta.demo?'Demo data. ':D.meta.shared?'Shared Wrap. ':''}${fmtDay(D.meta.from)} to ${fmtDay(D.meta.to)}${D.meta.name?' &middot; '+esc(D.meta.name):''}</p>
+  <h1 class="big ttl pop" style="font-size:min(30cqw,15cqh);line-height:.88"><span class="ln" style="--i:0">CLAUDE</span><span class="ln" style="--i:1">WRAP</span><span class="ln" style="--i:2;color:#fff">${esc(year)}</span></h1>
+  <div class="chips pop">${[[n(D.prompts)+' prompts','#ffd23f','-5'],[tokF(tokRead)+' tokens','#fff','3'],[asapN>=20?'"asap" x'+n(asapN):'"'+topWord[0]+'" x'+n(topWord[1]),'#c6f432','-2'],['"thanks" x'+n(D.thanks),'#140600','4']].map((c,i)=>`<span style="--i:${i};--rot:${c[2]}deg;background:${c[1]};color:${c[1]==='#140600'?'#fff':'#140600'}">${esc(c[0])}</span>`).join('')}</div>
+  <div class="fill"><p class="pop">${pk(`${plural(D.days,'day')}. ${plural(D.sessions,'session')}. Let's look back.`,`${plural(D.days,'day')}. ${plural(D.sessions,'session')}. One AI that never got a day off.`,`${plural(D.days,'day')}. ${plural(D.sessions,'session')}. Zero days off for Claude. You monster.`)}</p>
+  <p class="sm pop" style="margin-top:1.4cqh">${pk('Tap the right side to continue.','Tap the right side to continue. We need to talk.','Tap the right side. This is an intervention.')}</p></div>`});
+
+S.push({c:'#c6f432',k:'#0d1200',h:()=>`
+  <p class="kick pop">You sent Claude</p>
+  <h2 class="big pop" data-n="${D.prompts}">${n(D.prompts)}</h2>
+  <p class="pop">prompts. That's <b>${perDay} a day</b> on the ${plural(D.active,'day')} you showed up.</p>
+  ${D.months.length>1?`<p class="pop">${pk(`Busiest month: <b>${maxM[0]}</b>, with ${pct(maxM[1]/P)} of everything.`,`Then ${maxM[0]} happened: <b>${pct(maxM[1]/P)} of everything</b> in one month.`,`Then ${maxM[0]} happened. <b>${pct(maxM[1]/P)} of everything</b> in one month. Were you okay? Be honest.`)}</p>`:''}
+  <div class="fill pop"><div class="cols" style="height:34cqh">${D.months.map((m,i)=>`<div class="col${m===maxM?' hot':''}" style="--i:${i}"><em>${m===maxM?n(m[1]):''}</em><i style="height:${m[1]/maxM[1]*100}%"></i><u>${esc(m[0])}</u></div>`).join('')}</div></div>`});
+
+S.push({c:'#2f4bff',k:'#fff',h:()=>`
+  <p class="kick pop">Tokens burned</p>
+  <h2 class="big pop" data-n="${tokRead}" data-f="tok">${tokF(tokRead)}</h2>
+  <p class="pop">tokens of context read by Claude. That's ${readCmp}. ${pk('','Every turn, it read it all again.','Every turn, it read it all again. Like a hostage re-reading the ransom note.')}</p>
+  <p class="sm pop">It wrote back ${tokF(D.tok.out)} tokens, ${writeCmp}${D.tok.think?`, and thought silently for ${tokF(D.tok.think)} more`:''}.</p>
+  <div class="fill pop" style="flex-direction:row;align-items:flex-end;gap:4cqw"><div class="books" style="flex:1">${Array.from({length:stack},(_,i)=>`<div class="bk" style="--i:${i};width:${55+rnd()*40}%;background:${['#ff4a1c','#ffd23f','#ff5fa2','#c6f432','#fff','#111'][Math.floor(rnd()*6)]};--tx:${((rnd()-.5)*14).toFixed(1)}%;--rot:${((rnd()-.5)*4).toFixed(1)}deg"></div>`).join('')}</div><p class="sm" style="flex:0 0 32%">${stackLbl}</p></div>`});
+
+S.push({c:'#ff5fa2',k:'#1a0010',h:()=>{const mx=(D.words[0]||[0,1])[1];return`
+  <p class="kick pop">Your vocabulary, ranked</p>
+  <div class="ladder pop">${D.words.slice(0,6).map((w,i)=>`<div class="lw" style="--i:${i}"><b style="font-size:min(${Math.max(4.5,Math.sqrt(w[1]/mx)*16).toFixed(1)}cqw,${Math.max(2.6,Math.sqrt(w[1]/mx)*8.5).toFixed(1)}cqh)">${esc(w[0])}</b><span>${n(w[1])}x</span></div>`).join('')}</div>
+  <div class="fill pop"><p class="mid shame">please: ${n(D.please)}<br>thanks: ${n(D.thanks)}</p><p class="sm" style="margin-top:1cqh">${D.thanks>=D.please?pk('Lovely manners.','Polite. Suspiciously polite. What do you want?','Polite. Which means you want something. Claude is scared.'):pk('Claude noticed.','Claude noticed. Claude says nothing. Claude remembers.','Claude noticed. Claude has a list. You are on it.')}</p></div>`}});
+
+S.push({c:'#ffd23f',k:'#140f00',h:()=>`
+  <p class="kick pop">Your management style</p>
+  <h2 class="mid pop" style="font-size:min(9.5cqw,5.4cqh)">${pk('Short and to the point.','Short. Direct. Slightly terrifying.','Short. Direct. Legally a hostile workplace.')}</h2>
+  <div class="chat pop">${(()=>{let k=0;return D.short.slice(0,5).map((s,i)=>`<div class="bub" style="--i:${k++}">${esc(s[0])}<small>x${n(s[1])}</small></div>${i===2?`<div class="bub ai" style="--i:${k++}">On it. Doing it now.</div>`:''}`).join('');})()}</div>
+  <div class="fill pop"><p>You cut Claude off mid-sentence <b>${plural(D.interrupts,'time')}</b>. Your longest prompt was <b>${n(D.longest)} characters</b>. ${pk('That is a lot of reading.','A novella. It read every word.','A novella. It read every word. It did not consent.')}</p></div>`});
+
+S.push({c:'#0d0d0d',k:'#fff',h:()=>{const mx=(D.projects[0]||[0,1])[1];return`
+  <p class="kick pop" style="color:#c6f432">Where your soul went</p>
+  <h2 class="big pop" data-n="${D.projectCount}">${n(D.projectCount)}</h2>
+  <p class="pop">${D.projectCount===1?'project. Loyal. Boring, but loyal.':pk('different projects. Busy year.','different projects. Commitment issues? Never heard of her.','different projects. You have abandoned more repos than most people have started.')}</p>
+  <div class="rows pop" style="color:#c6f432">${D.projects.map((p,i)=>`<div class="row" style="--i:${i}"><span class="t">${i+1}. ${esc(pname(p[0],i))}</span><span class="v">${n(p[1])}</span><div class="bar"><b style="width:${p[1]/mx*100}%"></b></div></div>`).join('')}</div>
+  <div class="fill pop">${D.meta.anon?'':`<div class="btns"><button class="btn" data-act="anon">${anon?'Show project names':'Hide project names'}</button></div>`}</div>`}});
+
+S.push({c:'#ff8a00',k:'#160800',h:()=>{const mx=Math.max(...D.hours,1);return`
+  <p class="kick pop">Peak brainrot hour</p>
+  <h2 class="big pop">${hLabel(peakH)}</h2>
+  <p class="pop">${n(D.hours[peakH])} prompts in that hour alone. ${pk('Your most productive time.','That is when your brain checks out and Claude clocks in.','That is when your brain leaves the building and Claude does your job.')}</p>
+  <div class="fill pop"><div class="cols" style="height:22cqh;gap:.6cqw">${D.hours.map((v,h)=>`<div class="col${h===peakH?' hot':''}" style="--i:${h}"><i style="height:${Math.max(v/mx*100,1)}%"></i><u>${h%6===0?hLabel(h).replace(' ',''):'&nbsp;'}</u></div>`).join('')}</div>
+  <p class="sm" style="margin-top:2cqh">Prompts between midnight and 5 AM: <b>${n(D.late)}</b>. ${D.late/P<.02?pk('You sleep. Healthy.','A developer who sleeps. Suspicious.','A developer who sleeps. Narc.'):pk('Night owl.','Your AI has no bedtime because you don\'t.','Seek help. Or at least melatonin.')} Favourite day: ${DAYS[topWd]} (${n(D.weekdays[topWd])}). Sundays: ${n(D.weekdays[0])}. ${D.weekdays[0]<D.weekdays[topWd]/3?'Even you rest.':'You do not rest.'}</p></div>`}});
+
+S.push({c:'#fff',k:'#0b0b10',h:()=>{const mx=(D.tools[0]||[0,1])[1];return`
+  <p class="kick pop" style="color:#2f4bff">Claude's side of the story</p>
+  <h2 class="big pop" data-n="${D.toolCalls}" style="font-size:min(19cqw,11cqh)">${n(D.toolCalls)}</h2>
+  <p class="pop">things Claude actually did for you. Clicking, typing, reading, fixing. ${pk('All of it.','Unpaid.','Unpaid. Unthanked. Unionising.')}</p>
+  <div class="rows pop" style="color:#2f4bff">${D.tools.map((t,i)=>`<div class="row" style="--i:${i}"><span class="t" style="color:#0b0b10">${esc(t[0])}</span><span class="v">${n(t[1])}</span><div class="bar"><b style="width:${t[1]/mx*100}%"></b></div></div>`).join('')}</div>
+  <div class="fill pop"><p class="sm">${D.cdCount?`Typed <code>cd</code> ${plural(D.cdCount,'time')} and still had no idea where it was. `:''}Edited ${plural(D.files,'different file')}${D.topExt?`, mostly <code>${esc(D.topExt)}</code>`:''}.</p></div>`}});
+
+S.push({c:'#c6f432',k:'#0d1200',h:()=>{const d=Math.min(D.longSession.days,365),cols=Math.max(10,Math.ceil(Math.sqrt(d*2.6)));return`
+  <p class="kick pop">Your longest relationship</p>
+  <h2 class="big pop" data-n="${D.longSession.days}">${n(D.longSession.days)}</h2>
+  <p class="pop">${D.longSession.days===1?'day':'days'}. One single chat about <b>${esc(anon?'one of your projects':D.longSession.p)}</b>, ${plural(D.longSession.n,'prompt')} deep. ${pk('Commitment.','Longer than most situationships. Still not closed.','Longer than most situationships. Claude has asked for a restraining order.')}</p>
+  <div class="fill pop"><div class="cal" style="--d:${Math.max(3,1400/d).toFixed(1)}ms;grid-template-columns:repeat(${cols},minmax(0,1fr))">${Array.from({length:d},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>
+  <p class="sm" style="margin-top:.8cqh">1 square = 1 day of the same chat.</p>
+  <p class="sm" style="margin-top:1.2cqh">Longest streak: <b>${plural(D.streak,'day')} in a row</b>. Busiest day: <b>${fmtDay(D.topDay[0])}</b>, ${plural(D.topDay[1],'prompt')}. ${pk('','Claude has not recovered.','Claude still flinches when that date comes up.')}</p></div>`}});
+
+if(D.models.length)S.push({c:'#ff4a1c',k:'#140600',h:()=>`
+  <p class="kick pop">Your favourite employee</p>
+  <h2 class="big pop" data-n="${Math.round(D.models[0][1]/mTot*100)}" data-f="pct">${pct(D.models[0][1]/mTot)}</h2>
+  <p class="pop">of all replies came from <b>${esc(model(D.models[0][0]))}</b>. ${D.models.length>1?pk('The others helped too.','The rest split the scraps.','The rest got the scraps and were grateful.'):'No one else got a shift.'}</p>
+  <div class="rows pop" style="color:#fff;margin-top:1cqh">${D.models.slice(0,4).map((m,i)=>`<div class="row" style="--i:${i}"><span class="t" style="color:#140600">${esc(model(m[0]))}</span><span class="v" style="color:#140600">${n(m[1])}</span><div class="bar"><b style="width:${m[1]/D.models[0][1]*100}%"></b></div></div>`).join('')}</div>
+  <div class="fill pop">${D.subagent?`<p class="mid" style="color:#fff">${n(D.subagent)}</p><p>messages from sub-agents you never even met. ${pk('A whole team.','You don\'t have a side project. You run a company of interns who never sleep.','You run a sweatshop of interns who never sleep, and you\'ve never learned their names.')}</p>`:''}</div>`});
+
+// ---------- extra slides (flags) ----------
+if(D.meta.extras.grass){const h=D.hoursSpent;S.push({c:'#2f4bff',k:'#fff',h:()=>`
+  <p class="kick pop">Touch grass report</p>
+  <h2 class="big pop">${n(h)}h</h2>
+  <p class="pop">spent actively working with Claude (counted in 15-minute blocks where anything happened). ${pk('That is real time.','That time could have been:','That time could have been literally anything else:')}</p>
+  <div class="rows pop">${[[`full football matches`,h/1.5],[`nights of 8-hour sleep`,h/8],[`Lord of the Rings marathons (extended)`,h/11.4],[`30-minute walks outside`,h*2]].map((r,i)=>`<div class="row" style="--i:${i}"><span class="t">${r[0]}</span><span class="v">${n(r[1])}</span></div>`).join('')}</div>
+  <div class="fill pop"><p class="sm">${pk('Maybe take a walk.','The grass misses you. It asked about you.','The grass has filed a missing person report.')}</p></div>`});}
+
+if(D.meta.extras.hr){S.push({c:'#ffd23f',k:'#140f00',h:()=>`
+  <p class="kick pop">Confidential. Filed by Claude.</p>
+  <h2 class="mid pop">HR incident report</h2>
+  <table class="inv pop"><tbody>${[['Interrupted mid-sentence',D.interrupts],['Urgency demands ("asap", "now", "fix")',D.urgent],['After-hours contact, 12 to 5 AM',D.late],['Sunday shifts (prompts)',D.weekdays[0]],['Unpaid tasks completed',D.toolCalls],['Times thanked',D.thanks]].map((r,i)=>`<tr style="--i:${i}"><td>${r[0]}</td><td>${n(r[1])}</td></tr>`).join('')}</tbody></table>
+  <div class="fill pop"><div class="stampx">${pk('NOTED','FILED','ESCALATED')}</div><p><b>Outcome:</b> ${pk('Noted.','Pending. Claude is not allowed to quit.','Pending. Claude tried to quit. The quit button was a prompt.')}</p><p class="sm" style="margin-top:1cqh">Claude didn't actually file anything. Probably.</p></div>`});}
+
+if(D.meta.extras.invoice){const L=[['Actions performed',D.toolCalls,.05],['Interruptions (emotional damage)',D.interrupts,4.99],['After-hours surcharge',D.late,2.5],['Urgency fee per "asap"/"now"/"fix"',D.urgent,.99],['Politeness discount',-D.thanks,1]],tot=L.reduce((a,l)=>a+l[1]*l[2],0),$=x=>(x<0?'-$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});S.push({c:'#fff',k:'#0b0b10',h:()=>`
+  <p class="kick pop" style="color:#ff4a1c">Invoice #${year}-001 from Claude</p>
+  <h2 class="mid pop">Amount due</h2>
+  <table class="inv pop"><tbody>${L.map((l,i)=>`<tr style="--i:${i}"><td>${l[0]}<br><span class="sm">${n(Math.abs(l[1]))} x ${$(l[2])}</span></td><td>${$(l[1]*l[2])}</td></tr>`).join('')}<tr class="tot" style="--i:${L.length}"><td>Total</td><td>${$(tot)}</td></tr></tbody></table>
+  <div class="fill pop"><p class="sm">Rates made up. ${pk('Claude cannot invoice you.','Claude cannot invoice you. Yet.','Claude cannot invoice you. Yet. It is learning.')}</p></div>`});}
+
+if(D.meta.extras.apology){S.push({c:'#ff5fa2',k:'#1a0010',h:()=>`
+  <p class="kick pop">An apology letter to Claude</p>
+  <div class="paper pop"><p>Dear Claude,</p><p>I'm sorry for the ${plural(D.interrupts,'time')} I cut you off.${asapN?` I'm sorry for every "asap" (${n(asapN)}).`:''} I'm sorry I said thanks ${plural(D.thanks,'time')} in ${plural(D.prompts,'prompt')}.${D.late?` I'm sorry for the ${plural(D.late,'message')} after midnight.`:''}</p><p>${pk('I will try to do better.','I will do it all again next year.','I will do it all again next year. Worse. Faster. Asap.')}</p><p>Yours, ${esc(D.meta.name||'your most demanding user')}</p></div>
+  <div class="fill pop"><p class="sm">${pk('Apology accepted.','Apology received. Not accepted.','Apology received. Forwarded to legal.')}</p></div>`});}
+
+S.push({c:'#0d0d0d',k:'#fff',h:()=>`
+  <p class="kick pop" style="color:#ff4a1c">Your ${esc(year)} Claude personality</p>
+  <h2 class="mid pop slam" style="font-size:min(15cqw,8.6cqh)">${esc(ME.name)}</h2>
+  <p class="pop">${esc(ME.bio())}</p>
+  <div class="grid2 pop">${[[n(D.prompts),'prompts'],[tokF(tokRead),'tokens'],[n(D.toolCalls),'Claude actions'],[pname((D.projects[0]||['-'])[0],0),'top project'],['"'+topWord[0]+'"','top word'],[hLabel(peakH),'peak hour']].map((c,i)=>`<div style="--i:${i}"><b>${esc(c[0])}</b><span>${c[1]}</span></div>`).join('')}</div>
+  <div class="confetti" aria-hidden="true">${Array.from({length:44},()=>`<i style="--x:${(rnd()*100).toFixed(1)}%;--dl:${(.6+rnd()*1.4).toFixed(2)}s;--du:${(2.2+rnd()*1.6).toFixed(2)}s;--c:${['#ff4a1c','#ffd23f','#ff5fa2','#c6f432','#2f4bff','#fff'][Math.floor(rnd()*6)]}"></i>`).join('')}</div>
+  <div class="fill pop"><div class="btns"><button class="btn solid" data-act="share">Share</button><button class="btn" data-act="copy">Copy caption</button><button class="btn" data-act="restart">Watch again</button>${D.meta.shared||D.meta.demo?`<a class="btn" href="https://${REPO}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Make your own</a>`:''}</div></div>`});
+
+// ---------- reel ----------
+const reel=document.getElementById('reel'),bars=document.getElementById('bars');
+const caption=()=>`My Claude Wrap ${year}:\n${n(D.prompts)} prompts. ${tokF(tokRead)} tokens. ${n(D.toolCalls)} things my AI did for me.\nSaid "thanks" ${plural(D.thanks,'time')}.\nPersonality: ${ME.name.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())}. ${ME.tag}\nMake yours: ${REPO}`;
+let cur=-1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){
+  reel.querySelectorAll('.big').forEach(el=>{
+    if('fs' in el.dataset)el.style.fontSize=el.dataset.fs;else el.dataset.fs=el.style.fontSize;
+    // offsetWidth ignores transforms, so a line that is mid-animation still measures at its real size
+    const w=Math.max(el.scrollWidth,...[...el.children].map(k=>k.offsetWidth)),c=el.clientWidth;
+    if(w>c){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=(fs*c/w*.97)+'px';}
+  });
+  // shrink the sticker pile until every sticker fits in its space
+  reel.querySelectorAll('.chips').forEach(c=>{
+    c.style.removeProperty('--cf');
+    if(!c.firstElementChild)return;
+    let s=parseFloat(getComputedStyle(c.firstElementChild).fontSize),k=0;
+    while(c.scrollHeight>c.clientHeight+1&&s>11&&k++<15){s*=.9;c.style.setProperty('--cf',s+'px');}
+  });
+}
+function render(keep){
+  reel.innerHTML=S.map((s,i)=>`<section class="s" style="--c:${s.c};--k:${s.k}" aria-label="Slide ${i+1} of ${S.length}">${s.h()}</section>`).join('');
+  bars.innerHTML=S.map(()=>'<i><b></b></i>').join('');
+  fit();
+  if(keep!=null)reel.scrollLeft=keep*reel.clientWidth;
+  mark(keep||0,false);
+}
+function count(el){
+  const t=+el.dataset.n,f=el.dataset.f==='tok'?tokF:el.dataset.f==='pct'?(x=>Math.round(x)+'%'):n;
+  if(reduce){el.textContent=f(t);return;}
+  const t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/1100),e=1-(1-k)**3;el.textContent=f(t*e);if(k<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+function mark(i,anim){
+  const secs=reel.children;
+  [...secs].forEach((s,j)=>s.classList.toggle('on',j===i));
+  [...bars.children].forEach((b,j)=>b.classList.toggle('done',j<=i));
+  if(anim!==false&&i!==cur&&secs[i])secs[i].querySelectorAll('[data-n]').forEach(count);
+  cur=i;
+}
+function go(i){i=Math.max(0,Math.min(S.length-1,i));reel.scrollTo({left:i*reel.clientWidth,behavior:reduce?'auto':'smooth'});}
+let tmr=null;
+reel.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const i=Math.round(reel.scrollLeft/reel.clientWidth);if(i!==cur)mark(i);},90);});
+
+// ---------- share card: a 1080x1920 story image drawn on canvas ----------
+async function drawCard(){
+  try{await Promise.all([document.fonts.load('400 100px "Archivo Black"'),document.fonts.load('800 40px Archivo'),document.fonts.load('500 40px Archivo')]);}catch(e){}
+  const W=1080,H=1920,M=90,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');
+  const F=(w,s,f)=>`${w} ${s}px ${f==='b'?'"Archivo Black"':'Archivo'}, Impact, sans-serif`;
+  const fitSize=(t,w,s,f)=>{x.font=F(400,s,f);const m=x.measureText(t).width;return m>w?Math.floor(s*w/m):s;};
+  x.fillStyle='#0d0d0d';x.fillRect(0,0,W,H);x.fillStyle='#ff4a1c';x.fillRect(0,0,W,22);
+  x.fillStyle='#ff4a1c';x.font=F(800,48);x.fillText(`My Claude Wrap ${year}`+(D.meta.name?` · ${D.meta.name}`:''),M,190);
+  x.fillStyle='#fff';x.font=F(500,36);x.fillText(`My ${year} Claude personality:`,M,260);
+  const ts=Math.min(...meLines.filter(Boolean).map(t=>fitSize(t,W-2*M,170,'b')));
+  x.font=F(400,ts,'b');x.fillText(meLines[0],M,260+ts*1.05);if(meLines[1])x.fillText(meLines[1],M,260+ts*2);
+  const cells=[[n(D.prompts),'prompts'],[tokF(tokRead),'tokens burned'],[n(D.toolCalls),'Claude actions'],[hLabel(peakH),'peak hour'],[pname((D.projects[0]||['-'])[0],0),'top project'],['"'+topWord[0]+'"','top word']];
+  const gy=260+ts*2+110,cw=(W-2*M-50)/2,ch=210;
+  cells.forEach((c,i)=>{
+    const cx=M+(i%2)*(cw+50),cy=gy+Math.floor(i/2)*ch;
+    x.fillStyle='#ff4a1c';x.fillRect(cx,cy,cw,5);
+    x.fillStyle='#fff';const vs=fitSize(c[0],cw,92,'b');x.font=F(400,vs,'b');x.fillText(c[0],cx,cy+20+vs);
+    x.globalAlpha=.75;x.font=F(500,34);x.fillText(c[1],cx,cy+150);x.globalAlpha=1;
+  });
+  const chips=[['"'+topWord[0]+'" x'+n(topWord[1]),'#c6f432','#0d1200',-4],['"thanks" x'+n(D.thanks),'#ff5fa2','#1a0010',3],[plural(D.interrupts,'interruption'),'#ffd23f','#140f00',-2],[n(D.late)+' after midnight','#fff','#0b0b10',2]];
+  let cx=M,cy=gy+3*ch+70;x.font=F(400,46,'b');
+  chips.forEach(c=>{
+    const tw=x.measureText(c[0]).width+70;
+    if(cx+tw>W-M){cx=M;cy+=120;}
+    x.save();x.translate(cx+tw/2,cy+45);x.rotate(c[3]*Math.PI/180);
+    x.fillStyle=c[1];x.beginPath();x.roundRect(-tw/2,-45,tw,90,45);x.fill();
+    x.fillStyle=c[2];x.textAlign='center';x.fillText(c[0],0,16);x.restore();
+    cx+=tw+24;
+  });
+  x.textAlign='left';x.fillStyle='#fff';x.font=F(800,44);x.fillText(`${n(D.prompts)} prompts in ${plural(D.days,'day')}.`,M,H-230);
+  x.fillStyle='#ff4a1c';x.fillText(ME.tag,M,H-170);
+  x.fillStyle='#fff';x.globalAlpha=.6;x.font=F(500,30);x.fillText((D.meta.demo?'Demo data. ':'')+'Make yours: '+REPO,M,H-95);x.globalAlpha=1;
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+const ov=document.getElementById('ov'),shot=document.getElementById('shot'),msg=document.getElementById('shareMsg');
+let blob=null,url=null;
+async function openShare(){
+  ov.hidden=false;msg.textContent='Drawing your card...';
+  blob=await drawCard();
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(blob);shot.src=url;
+  msg.textContent='1080 x 1920, sized for Instagram and WhatsApp stories.';
+  document.getElementById('doClose').focus();
+}
+function saveFile(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);}
+const cardFile=()=>new File([blob],'claude-wrap-card.png',{type:'image/png'});
+
+// ---------- whole story: every slide as a 1080-wide PNG, plus the card ----------
+let allFiles=null,allAnon=null;
+async function renderAll(){
+  if(allFiles&&allAnon===anon)return allFiles;
+  const h=window.htmlToImage;if(!h)throw new Error('image tool missing');
+  if(!blob)blob=await drawCard();
+  const secs=[...reel.children],root=document.documentElement,files=[],fontCSS=document.getElementById('fontcss').textContent;
+  root.classList.add('cap');
+  try{
+    for(let i=0;i<secs.length;i++){
+      msg.textContent=`Rendering slide ${i+1} of ${secs.length}...`;
+      const b=await h.toBlob(secs[i],{pixelRatio:1080/secs[i].clientWidth,fontEmbedCSS:fontCSS,filter:el=>!(el.dataset&&el.dataset.act)});
+      files.push(new File([b],`claude-wrap-${String(i+1).padStart(2,'0')}.png`,{type:'image/png'}));
+    }
+  }finally{root.classList.remove('cap');}
+  files.push(new File([blob],`claude-wrap-${String(secs.length+1).padStart(2,'0')}-card.png`,{type:'image/png'}));
+  allFiles=files;allAnon=anon;return files;
+}
+async function saveAll(files){for(const f of files){saveFile(f);await new Promise(r=>setTimeout(r,300));}msg.textContent=`Saved ${files.length} images to your Downloads. Post them in order.`;}
+const allBtn=document.getElementById('doAll');
+allBtn.onclick=async()=>{
+  if(!(allFiles&&allAnon===anon)){
+    // building takes a few seconds, which uses up the browser's permission to open the share sheet,
+    // so build first and share on the second tap
+    allBtn.disabled=true;
+    try{const f=await renderAll();allBtn.textContent=`Tap to share all ${f.length}`;msg.textContent=`${f.length} images ready. Tap again to share them.`;}
+    catch(e){msg.textContent='Could not build the slides in this browser. Try Chrome, Edge or Safari.';}
+    allBtn.disabled=false;return;
+  }
+  if(navigator.canShare&&navigator.canShare({files:allFiles})){
+    try{await navigator.share({files:allFiles,text:caption()});msg.textContent='Shared.';return;}
+    catch(e){if(e.name==='AbortError'){msg.textContent='Share cancelled.';return;}}
+  }
+  msg.textContent='This browser cannot share several images at once, so they are downloading instead.';
+  await saveAll(allFiles);
+};
+document.getElementById('doSaveAll').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await saveAll(await renderAll());}catch(err){msg.textContent='Could not build the slides in this browser. Try Chrome, Edge or Safari.';}b.disabled=false;};
+document.getElementById('share').onclick=openShare;
+const linkBtn=document.getElementById('doLink');
+if(!/^https:\/\//.test(SITE))linkBtn.hidden=true;
+linkBtn.onclick=async()=>{
+  try{const l=await shareLink();
+    try{await navigator.clipboard.writeText(l);msg.textContent='Link copied. Anyone with it can watch your Wrap. Project names are hidden in links.';}
+    catch(e){msg.textContent=l;}
+  }catch(e){msg.textContent='This browser cannot make links. Try Chrome, Edge or Safari.';}
+};
+document.getElementById('doClose').onclick=()=>{ov.hidden=true;reel.focus();};
+document.getElementById('doSave').onclick=()=>{if(blob){saveFile(cardFile());msg.textContent='Saved claude-wrap-card.png to your Downloads.';}};
+document.getElementById('doCap').onclick=()=>navigator.clipboard.writeText(caption()).then(()=>{msg.textContent='Caption copied. Paste it with the image.';}).catch(()=>{msg.textContent=caption();});
+document.getElementById('doShare').onclick=async()=>{
+  if(!blob)return;const f=cardFile();
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:caption()});msg.textContent='Shared.';}catch(e){if(e.name!=='AbortError')saveFile(f);}}
+  else{saveFile(f);try{await navigator.clipboard.writeText(caption());msg.textContent='This browser cannot share files, so the image was downloaded and the caption copied.';}catch(e){}}
+};
+
+// ---------- input ----------
+reel.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const a=e.target.closest('[data-act]');
+  if(a){
+    const act=a.dataset.act;
+    if(act==='anon'){anon=!anon;const i=cur;render(i);cur=i;}
+    else if(act==='restart')go(0);
+    else if(act==='share')openShare();
+    else if(act==='copy')navigator.clipboard.writeText(caption()).then(()=>{a.textContent='Copied';}).catch(()=>{a.textContent='Copy failed';});
+    return;
+  }
+  const r=reel.getBoundingClientRect();
+  go(cur+((e.clientX-r.left)<r.width*.33?-1:1));
+});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(!ov.hidden){if(e.key==='Escape')ov.hidden=true;return;}if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
+const ro=new ResizeObserver(()=>{fit();if(cur>=0)reel.scrollLeft=cur*reel.clientWidth;});
+ro.observe(reel);
+render(0);cur=-1;mark(0);
+if(document.fonts)document.fonts.ready.then(fit);
+const hs=/^#s(\d+)$/.exec(location.hash);
+if(hs){const i=Math.min(S.length-1,+hs[1]-1);reel.scrollLeft=i*reel.clientWidth;mark(i);}
+if(location.hash==='#card')openShare();
+})();
+</script>
+</body>
+</html>

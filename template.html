@@ -206,11 +206,10 @@ function clean(r){
 const raw=/*__DATA__*/null||await fromHash()||/*__DEMO__*/null;
 const D=raw==='bad'?null:clean(raw);
 if(!D){document.getElementById('stage').innerHTML='<div style="padding:12cqh 8cqw;font:800 20px/1.4 Archivo,sans-serif">This Wrap link is broken or got cut off. Ask for the full link again.</div>';return;}
-// links always hide project names
+// links of real data always hide project names; demo links keep the made-up ones and stay labelled as demo
 async function shareLink(){
   const x=JSON.parse(JSON.stringify(D));
-  x.projects=x.projects.map((p,i)=>['Project '+'ABCDEF'[i],p[1]]);x.longSession.p='';
-  x.meta.anon=true;x.meta.demo=false;x.meta.shared=true;
+  if(!x.meta.demo){x.projects=x.projects.map((p,i)=>['Project '+'ABCDEF'[i],p[1]]);x.longSession.p='';x.meta.anon=true;x.meta.shared=true;}
   const cs=new Blob([new TextEncoder().encode(JSON.stringify(x))]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   const u=new Uint8Array(await new Response(cs).arrayBuffer());
   let s='';for(const b of u)s+=String.fromCharCode(b);

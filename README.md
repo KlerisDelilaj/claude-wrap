@@ -20,7 +20,7 @@ node wrap.js
 
 That's it. It writes `wrap.html` and opens it in your browser. Tap through. Feel things. Share it anyway.
 
-No logs yet? `node wrap.js --demo` shows you someone else's sins first.
+No logs yet? `node wrap.js --demo` shows you someone else's sins first. Or `node wrap.js --demo --no-mercy --share` gets you a link to the full demo, every extra slide included, to send to that one friend who needs to see this.
 
 ---
 

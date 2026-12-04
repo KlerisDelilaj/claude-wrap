@@ -260,9 +260,11 @@ function build(D, out, { site = false } = {}) {
 // share links carry the stats (never the project names) compressed after the #, so no server ever sees them
 function shareLink(D) {
   const x = JSON.parse(JSON.stringify(D));
-  x.projects = x.projects.map((p, i) => ["Project " + "ABCDEF"[i], p[1]]);
-  x.longSession.p = "";
-  x.meta = { ...x.meta, anon: true, demo: false, shared: true };
+  if (!x.meta.demo) {
+    x.projects = x.projects.map((p, i) => ["Project " + "ABCDEF"[i], p[1]]);
+    x.longSession.p = "";
+    x.meta = { ...x.meta, anon: true, shared: true };
+  }
   return SITE_URL.replace(/\/$/, "") + "/#w=" + zlib.deflateRawSync(Buffer.from(JSON.stringify(x))).toString("base64url");
 }
 
@@ -292,7 +294,7 @@ function openFile(f) {
   console.log(`\nDone. ${D.prompts.toLocaleString("en-US")} prompts processed. Claude would like a word.\n${opts.out}`);
   if (opts.share) {
     if (!SITE_URL) console.log("\nShare links aren't set up in this copy yet.");
-    else console.log(`\nShare link (project names hidden, nothing is stored anywhere):\n${shareLink(D)}`);
+    else console.log(`\nShare link (${D.meta.demo ? "demo data" : "project names hidden"}, nothing is stored anywhere):\n${shareLink(D)}`);
   }
   if (opts.open) openFile(opts.out);
 })().catch(e => { console.error("Something broke:", e.message); process.exit(1); });
